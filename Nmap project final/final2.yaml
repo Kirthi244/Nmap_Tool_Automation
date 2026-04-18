@@ -1,0 +1,94 @@
+input_data:
+  sudo_pass: "kali"
+  
+nmap_scans:
+  - name: fast_scan
+    description: Quickly scan top 100 common ports
+    command: "-F -Pn"
+    targets:
+      - hackthissite.org
+
+  - name: tcp_connect_scan
+    description: Full TCP handshake scan
+    command: "-sT -Pn"
+    targets:
+      - scanme.nmap.org
+
+  - name: udp_scan
+    description: Scan for UDP ports
+    command: "-sU -Pn"
+    targets:
+      - scanme.nmap.org
+
+  - name: ping_scan
+    description: Discover live hosts (no port scan)
+    command: "-sn"
+    targets:
+      - scanme.nmap.org
+
+  - name: os_detection
+    description: Try to detect remote OS
+    command: "-O -sS -Pn"
+    targets:
+      - hackthissite.org
+
+  - name: version_detection
+    description: Detect service versions on open ports
+    command: "-sV -T4 -Pn "
+    targets:
+      - scanme.nmap.org
+
+  - name: aggressive_scan
+    description: OS, version, traceroute, and script scan
+    command: "-A -T4 -Pn"
+    targets:
+      - scanme.nmap.org
+
+  - name: reason_option
+    description: Check reason for port states
+    command: "--reason"
+    targets:
+      - scanme.nmap.org
+
+  - name: help_option
+    description: Display Nmap help output
+    command: "--help"
+    targets:
+      - scanme.nmap.org
+
+  - name: version_option
+    description: Print Nmap version
+    command: "--version"
+    targets:
+      - scanme.nmap.org
+
+  - name: http_script_scan
+    description: Run http-title script on port 80
+    command: "--script=http-title -p 80 -Pn"
+    targets:
+      - psvpec.in
+
+  - name: specific_ports_scan
+    description: Scan ports 22, 80, 443 only
+    command: "-Pn -p 22,80,443"
+    targets:
+      - scanme.nmap.org
+
+  - name: multiple_target
+    description: Scan Multiple hosts
+    command: "-Pn -p 80"
+    targets:
+      - hackthissite.org
+      - scanme.nmap.org
+
+  - name: traceroute_scan
+    description: Trace network path to host (stealth)
+    command: "--traceroute -sS -Pn"
+    targets:
+      - scanme.nmap.org
+
+  - name: decoy_scan
+    description: Use decoys to evade firewall detection (with port scan)
+    command: "-D RND:10 -sS -Pn -p 80"
+    targets:
+      - scanme.nmap.org
